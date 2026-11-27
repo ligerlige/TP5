@@ -1,0 +1,60 @@
+{
+  "name": "TP5 - Agent documentation par MCP",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "94b68f2e-eb76-4c2c-be33-09c98f5e0532",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [0, 0],
+      "webhookId": "e55cff11-297d-4b4f-802e-d845d77225f9"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatInput }}",
+        "options": {
+          "systemMessage": "Pour une question technique, appelle un outil MCP de documentation avant de répondre. Pour un pictogramme avec référence de démonstration, appelle rag_multimodal avec image_ref. Cite le manuel, la page et la figure disponibles. Indique les preuves insuffisantes."
+        }
+      },
+      "id": "e88f5086-b2b9-4cc4-8e23-e36d46a1cbc9",
+      "name": "Agent documentation",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [260, 0]
+    },
+    {
+      "parameters": {
+        "model": {"__rl": true, "value": "gpt-4.1-mini", "mode": "list"},
+        "options": {}
+      },
+      "id": "704bfd10-a7a6-492a-bde2-9d1c79ca2d2a",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [240, 220]
+    },
+    {
+      "parameters": {
+        "endpointUrl": "http://127.0.0.1:24000/mcp",
+        "serverTransport": "httpStreamable",
+        "authentication": "none",
+        "include": "all",
+        "options": {}
+      },
+      "id": "cdf262df-608f-42b6-98d6-5e533a0a4733",
+      "name": "MCP documentation",
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.2,
+      "position": [440, 220]
+    }
+  ],
+  "connections": {
+    "When chat message received": {"main": [[{"node": "Agent documentation", "type": "main", "index": 0}]]},
+    "OpenAI Chat Model": {"ai_languageModel": [[{"node": "Agent documentation", "type": "ai_languageModel", "index": 0}]]},
+    "MCP documentation": {"ai_tool": [[{"node": "Agent documentation", "type": "ai_tool", "index": 0}]]}
+  },
+  "active": false,
+  "settings": {"executionOrder": "v1"}
+}

@@ -1,0 +1,33 @@
+[project]
+name = "tp5-solution"
+version = "0.1.0"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "langchain>=1.2,<2",
+    "langgraph>=1.0,<2",
+    "langchain-openai>=1.1,<2",
+    "langchain-mcp-adapters>=0.2,<1",
+    "mcp>=1.23,<2",
+    "python-dotenv>=1,<2",
+    "pillow>=11,<13",
+    "streamlit>=1.45,<2",
+]
+
+[project.optional-dependencies]
+demos = [
+    "langchain-community>=0.4,<1",
+    "langchain-experimental>=0.4,<1",
+    "langchain-tavily>=0.2,<1",
+    "ddgs>=9,<10",
+]
+studio = ["langgraph-cli[inmem]>=0.4,<1"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["tp5*"]
+
+[tool.setuptools.package-data]
+tp5 = ["data/*"]

@@ -1,0 +1,29 @@
+[
+  {
+    "manuel": "Manuel de démonstration PX-200 (fictif)",
+    "page": 12,
+    "figure": "3",
+    "image": "img_px200_01.png",
+    "pictogramme": "triangle orange avec point d'exclamation",
+    "mots": ["voyant", "clignotant", "clignote", "triangle", "pictogramme", "papier", "bourrage", "orange"],
+    "passage": "Le triangle orange clignotant signale un bourrage papier. Éteignez l'imprimante, retirez doucement le papier accessible et redémarrez."
+  },
+  {
+    "manuel": "Manuel de démonstration PX-200 (fictif)",
+    "page": 16,
+    "figure": "5",
+    "image": "figure_cartouche.png",
+    "pictogramme": "cartouche bleue",
+    "mots": ["cartouche", "encre", "remplacer"],
+    "passage": "Le pictogramme de cartouche bleue indique un niveau d'encre bas. Consultez l'écran pour identifier la cartouche concernée."
+  },
+  {
+    "manuel": "Manuel de démonstration PX-200 (fictif)",
+    "page": 19,
+    "figure": null,
+    "image": null,
+    "pictogramme": "",
+    "mots": ["wifi", "wi-fi", "reseau", "sans fil", "connexion"],
+    "passage": "Pour rétablir la connexion Wi-Fi, ouvrez Réglages, Réseau, puis sélectionnez votre réseau sans fil."
+  }
+]

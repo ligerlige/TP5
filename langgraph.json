@@ -1,0 +1,10 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "rag": "tp5.rag:rag_graph",
+    "sav": "tp5.sav:sav_graph",
+    "boucle": "tp5.basic_graph:graph"
+  },
+  "env": ".env",
+  "python_version": "3.12"
+}
